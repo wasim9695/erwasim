@@ -71,7 +71,7 @@
     };
 
     var flatCounter = function () {
-        if ($(document.body).hasClass('counter-scroll')) {
+        if ($(document.body).hasClass('counter-scroll') && $('.tf-counter').length) {
             var a = 0;
             $(window).scroll(function () {
                 var oTop = $('.tf-counter').offset().top - window.innerHeight;
@@ -311,7 +311,7 @@
                 contentActive.addClass('active').fadeIn("slow");
                 contentActive.siblings().removeClass('active');
                 $(this).addClass('active').parents('.flat-tabs').find('.content-tab').children().eq(liActive).siblings().hide();
-                swiper_tab();
+                if (typeof swiper_tab === 'function') swiper_tab();
             });
         });
     };
